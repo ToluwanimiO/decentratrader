@@ -4,6 +4,7 @@
 ## FRONTEND ##
 # dependencies
 /frontend/node_modules
+/client/node_modules
 /frontend/.pnp
 .pnp.js
 # testing
@@ -24,7 +25,7 @@
 ## BACKEND ##
 # dependencies
 /backend/node_modules
-
+/server/node_modules
 # environment
 
 ## VSCODE ##

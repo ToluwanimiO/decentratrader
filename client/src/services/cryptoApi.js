@@ -1,88 +1,122 @@
-const API_BASE_URL = 'http://localhost:8000/api';
+const API_BASE_URL = "http://localhost:8000/api";
 
 export const cryptoApi = {
-  async getMarketData(symbol = 'BTC/USDT') {
+  async getMarketData(symbol = "BTC/USDT") {
     try {
       console.log(`Frontend: Requesting market data for ${symbol}`);
-      
+
       const encodedSymbol = encodeURIComponent(symbol);
-      const response = await fetch(`${API_BASE_URL}/crypto/market-data/${encodedSymbol}`);
-      
+      const response = await fetch(
+        `${API_BASE_URL}/crypto/market-data/${encodedSymbol}`
+      );
+
       if (!response.ok) {
         const text = await response.text();
-        console.error('API Response:', text);
+        console.error("API Response:", text);
         throw new Error(`API Error: ${response.status}`);
       }
-      
+
       const data = await response.json();
-      console.log('Frontend: Market data received:', data.data);
+      console.log("Frontend: Market data received:", data.data);
       return data;
     } catch (error) {
-      console.error('Frontend: Error fetching market data:', error);
+      console.error("Frontend: Error fetching market data:", error);
       throw error;
     }
   },
-
-  async getMarketDataWithoutSymbol() {
+    async getAllTickers() {
     try {
-      console.log('Frontend: Requesting default market data');
-      
-      const response = await fetch(`${API_BASE_URL}/crypto/market-data`);
-      
+      console.log('Frontend: Requesting all tickers');
+      const response = await fetch(
+        `${API_BASE_URL}/market/tickers`
+      );
+
       if (!response.ok) {
         const text = await response.text();
-        console.error('API Response:', text);
+        console.error("API Response:", text);
         throw new Error(`API Error: ${response.status}`);
       }
-      
       const data = await response.json();
-      console.log('Frontend: Market data received:', data.data);
+      console.log("Frontend: Tickers data received:", data.data);
+      console.log(data);
       return data;
     } catch (error) {
-      console.error('Frontend: Error fetching market data:', error);
+      console.error("Frontend: Error fetching tickers data:", error);
+      throw error;
+    }
+  },
+  async getTickerData(exchange = "binance", symbol = "BTC/USDT") {
+    try {
+      const response = await fetch(
+        `${API_BASE_URL}/market/ticker?exchange=${exchange}&symbol=${symbol}`
+      );
+      const data = await response.json();
+      return data;
+    } catch (error) {
+      console.error("Error fetching ticker:", error);
+      return null;
+    }
+  },
+  async getMarketDataWithoutSymbol() {
+    try {
+      console.log("Frontend: Requesting default market data");
+
+      const response = await fetch(`${API_BASE_URL}/crypto/market-data`);
+
+      if (!response.ok) {
+        const text = await response.text();
+        console.error("API Response:", text);
+        throw new Error(`API Error: ${response.status}`);
+      }
+
+      const data = await response.json();
+      console.log("Frontend: Market data received:", data.data);
+      return data;
+    } catch (error) {
+      console.error("Frontend: Error fetching market data:", error);
       throw error;
     }
   },
 
   async getExchangeInfo() {
     try {
-      console.log('Frontend: Requesting exchange info');
-      
+      console.log("Frontend: Requesting exchange info");
+
       const response = await fetch(`${API_BASE_URL}/crypto/exchange-info`);
-      
+
       if (!response.ok) {
         const text = await response.text();
-        console.error('API Response:', text);
+        console.error("API Response:", text);
         throw new Error(`API Error: ${response.status}`);
       }
-      
+
       const data = await response.json();
-      console.log('Frontend: Exchange info received:', data.data);
+      console.log("Frontend: Exchange info received:", data.data);
       return data;
     } catch (error) {
-      console.error('Frontend: Error fetching exchange info:', error);
+      console.error("Frontend: Error fetching exchange info:", error);
       throw error;
     }
   },
 
   async getMultipleMarkets() {
     try {
-      console.log('Frontend: Requesting multiple markets data');
-      
+      console.log("Frontend: Requesting multiple markets data");
+
       const response = await fetch(`${API_BASE_URL}/crypto/multiple-markets`);
-      
+
       if (!response.ok) {
         const text = await response.text();
-        console.error('API Response:', text);
+        console.error("API Response:", text);
         throw new Error(`API Error: ${response.status}`);
       }
-      
+
       const data = await response.json();
-      console.log('Frontend: Multiple markets data received:', data.data);
+      console.log("Frontend: Multiple markets data received:", data.data);
       return data;
     } catch (error) {
-      console.error('Frontend: Error fetching multiple markets:', error);
+      console.error("Frontend: Error fetching multiple markets:", error);
       throw error;
     }
-  }
+  },
 };

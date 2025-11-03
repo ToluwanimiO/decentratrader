@@ -26,6 +26,23 @@ class CCXTService {
       throw new Error(`Failed to fetch market data: ${error.message}`);
     }
   }
+  async getAllTickers() {
+    try {
+      const tickers = await this.exchange.fetchTickers();
+      return Object.values(tickers).map(ticker => ({
+        symbol: ticker.symbol,
+        price: ticker.last,
+        high: ticker.high,
+        low: ticker.low,
+        volume: ticker.baseVolume,
+        timestamp: ticker.timestamp,
+        change: ticker.change,
+        percentage: ticker.percentage
+      }));
+    } catch (error) {
+      throw new Error(`Failed to fetch market data: ${error.message}`);
+    }
+  }
 
   async getExchangeInfo() {
     try {
